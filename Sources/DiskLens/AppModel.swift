@@ -192,7 +192,7 @@ final class AppModel {
         refreshAll()
 
         let started = Date()
-        Task {
+        Task { [self] in
             let ticker = Task { [weak self] in
                 while !Task.isCancelled {
                     try? await Task.sleep(for: .milliseconds(500))
