@@ -20,7 +20,19 @@ It runs entirely on your Mac and makes no network connections.
 
 ## Build and run
 
-Needs macOS 15 or later and Xcode.
+Needs macOS 15 or later and the full Xcode app, from the
+[Mac App Store](https://apps.apple.com/app/xcode/id497799835). The Command Line Tools alone aren't enough: they can lack
+the SwiftUI macro plugin the build needs.
+
+After installing Xcode, select it and finish its setup (once):
+
+```sh
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+sudo xcodebuild -license accept
+sudo xcodebuild -runFirstLaunch
+```
+
+Then build and open the app:
 
 ```sh
 ./scripts/build-app.sh
